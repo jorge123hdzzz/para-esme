@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>¿Quieres ser mi San Valentín? 💖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(45deg, #ff6b9d, #c06c84, #f67280, #ffa8b8);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', monospace;
+            overflow-x: hidden;
+            padding: 10px;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            max-width: 100%;
+            width: 100%;
+        }
+
+        .text-container {
+            margin-bottom: 20px;
+        }
+
+        .hearts-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+            flex-wrap: nowrap;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .pixel-text {
+            font-size: 32px;
+            color: #fff;
+            text-shadow: 
+                3px 3px 0px #ff1744,
+                6px 6px 0px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            animation: bounce 2s ease-in-out infinite;
+            font-weight: bold;
+            line-height: 1.3;
+            font-family: 'Press Start 2P', 'Courier New', monospace;
+            text-rendering: optimizeSpeed;
+            image-rendering: pixelated;
+            word-break: break-word;
+            padding: 0 5px;
+        }
+
+        .emoji {
+            font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+            font-style: normal;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.05); }
+        }
+
+        .pixel-heart {
+            display: inline-block;
+            width: 150px;
+            height: 150px;
+            position: relative;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+
+        .pixel-rose {
+            display: inline-block;
+            width: 150px;
+            height: 150px;
+            position: relative;
+            animation: sway 3s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.15); }
+        }
+
+        .pixel-heart::before,
+        .pixel-heart::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #ff1744;
+            box-shadow: 
+                /* Corazón pixelado completo */
+                15px 0 0 #ff1744,
+                30px 0 0 #ff1744,
+                45px 0 0 #ff1744,
+                60px 0 0 #ff1744,
+                90px 0 0 #ff1744,
+                105px 0 0 #ff1744,
+                120px 0 0 #ff1744,
+                135px 0 0 #ff1744,
+                
+                0 15px 0 #ff1744,
+                15px 15px 0 #ff4569,
+                30px 15px 0 #ff4569,
+                45px 15px 0 #ff4569,
+                60px 15px 0 #ff4569,
+                75px 15px 0 #ff1744,
+                90px 15px 0 #ff4569,
+                105px 15px 0 #ff4569,
+                120px 15px 0 #ff4569,
+                135px 15px 0 #ff1744,
+                
+                0 30px 0 #ff4569,
+                15px 30px 0 #ff6b9d,
+                30px 30px 0 #ff6b9d,
+                45px 30px 0 #ff6b9d,
+                60px 30px 0 #ff6b9d,
+                75px 30px 0 #ff4569,
+                90px 30px 0 #ff6b9d,
+                105px 30px 0 #ff6b9d,
+                120px 30px 0 #ff6b9d,
+                135px 30px 0 #ff4569,
+                
+                0 45px 0 #ff4569,
+                15px 45px 0 #ff6b9d,
+                30px 45px 0 #ffb3c6,
+                45px 45px 0 #ffb3c6,
+                60px 45px 0 #ff6b9d,
+                75px 45px 0 #ff6b9d,
+                90px 45px 0 #ff6b9d,
+                105px 45px 0 #ffb3c6,
+                120px 45px 0 #ff6b9d,
+                135px 45px 0 #ff4569,
+                
+                15px 60px 0 #ff4569,
+                30px 60px 0 #ff6b9d,
+                45px 60px 0 #ff6b9d,
+                60px 60px 0 #ff6b9d,
+                75px 60px 0 #ff6b9d,
+                90px 60px 0 #ff6b9d,
+                105px 60px 0 #ff6b9d,
+                120px 60px 0 #ff4569,
+                
+                30px 75px 0 #ff4569,
+                45px 75px 0 #ff6b9d,
+                60px 75px 0 #ff6b9d,
+                75px 75px 0 #ff6b9d,
+                90px 75px 0 #ff6b9d,
+                105px 75px 0 #ff4569,
+                
+                45px 90px 0 #ff4569,
+                60px 90px 0 #ff4569,
+                75px 90px 0 #ff4569,
+                90px 90px 0 #ff4569,
+                
+                60px 105px 0 #ff1744,
+                75px 105px 0 #ff1744;
+        }
+
+        .pixel-rose::before {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #228B22;
+            box-shadow: 
+                /* Tallo verde */
+                67.5px 90px 0 #228B22,
+                67.5px 105px 0 #2E8B57,
+                67.5px 120px 0 #228B22,
+                67.5px 135px 0 #2E8B57,
+                
+                /* Hojas */
+                52.5px 105px 0 #228B22,
+                37.5px 105px 0 #2E8B57,
+                82.5px 120px 0 #228B22,
+                97.5px 120px 0 #2E8B57,
+                
+                /* Rosa - Centro */
+                60px 45px 0 #C41E3A,
+                75px 45px 0 #C41E3A,
+                60px 60px 0 #8B0000,
+                75px 60px 0 #8B0000,
+                
+                /* Rosa - Pétalos internos rojo oscuro */
+                45px 45px 0 #DC143C,
+                90px 45px 0 #DC143C,
+                45px 60px 0 #DC143C,
+                90px 60px 0 #DC143C,
+                
+                /* Rosa - Pétalos medios */
+                30px 30px 0 #FF1744,
+                45px 30px 0 #FF1744,
+                60px 30px 0 #FF4569,
+                75px 30px 0 #FF4569,
+                90px 30px 0 #FF1744,
+                105px 30px 0 #FF1744,
+                
+                30px 45px 0 #FF4569,
+                105px 45px 0 #FF4569,
+                
+                30px 60px 0 #FF1744,
+                105px 60px 0 #FF1744,
+                
+                /* Rosa - Pétalos externos rosa claro */
+                30px 15px 0 #FF6B9D,
+                45px 15px 0 #FF6B9D,
+                60px 15px 0 #FFB3C6,
+                75px 15px 0 #FFB3C6,
+                90px 15px 0 #FF6B9D,
+                105px 15px 0 #FF6B9D,
+                
+                15px 30px 0 #FF6B9D,
+                15px 45px 0 #FFB3C6,
+                15px 60px 0 #FF6B9D,
+                
+                120px 30px 0 #FF6B9D,
+                120px 45px 0 #FFB3C6,
+                120px 60px 0 #FF6B9D,
+                
+                30px 75px 0 #FF6B9D,
+                45px 75px 0 #FFB3C6,
+                60px 75px 0 #FF6B9D,
+                75px 75px 0 #FF6B9D,
+                90px 75px 0 #FFB3C6,
+                105px 75px 0 #FF6B9D;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .pixel-button {
+            padding: 18px 35px;
+            font-size: 18px;
+            font-family: 'Press Start 2P', 'Courier New', monospace;
+            font-weight: bold;
+            border: 4px solid #000;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.1s;
+            box-shadow: 
+                4px 4px 0 #000,
+                8px 8px 0 rgba(0,0,0,0.3);
+            text-rendering: optimizeSpeed;
+            image-rendering: pixelated;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .pixel-button:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 
+                2px 2px 0 #000,
+                4px 4px 0 rgba(0,0,0,0.3);
+        }
+
+        .pixel-button:active {
+            transform: translate(4px, 4px);
+            box-shadow: none;
+        }
+
+        .btn-yes {
+            background: #4caf50;
+            color: white;
+        }
+
+        .btn-no {
+            background: #f44336;
+            color: white;
+        }
+
+        .mensaje {
+            font-size: 24px;
+            color: white;
+            margin-top: 25px;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+            animation: aparecer 0.5s ease;
+            display: none;
+            font-family: 'Press Start 2P', 'Courier New', monospace;
+            text-rendering: optimizeSpeed;
+            line-height: 1.6;
+            padding: 0 10px;
+            max-width: 100%;
+            word-break: break-word;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: scale(0);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .pixels {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .pixel {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.5);
+            animation: float 10s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .falling-rose {
+            position: fixed;
+            font-size: 25px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+            animation: fallRose 8s linear infinite;
+        }
+
+        .falling-heart {
+            position: fixed;
+            width: 25px;
+            height: 25px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+            animation: fallHeart 7s linear infinite;
+        }
+
+        .falling-heart::before {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ff1744;
+            box-shadow: 
+                /* Corazón pixelado pequeño */
+                4px 0 0 #ff1744,
+                8px 0 0 #ff1744,
+                16px 0 0 #ff1744,
+                20px 0 0 #ff1744,
+                
+                0 4px 0 #ff1744,
+                4px 4px 0 #ff4569,
+                8px 4px 0 #ff4569,
+                12px 4px 0 #ff1744,
+                16px 4px 0 #ff4569,
+                20px 4px 0 #ff1744,
+                
+                0 8px 0 #ff4569,
+                4px 8px 0 #ff6b9d,
+                8px 8px 0 #ff6b9d,
+                12px 8px 0 #ff4569,
+                16px 8px 0 #ff6b9d,
+                20px 8px 0 #ff4569,
+                
+                4px 12px 0 #ff4569,
+                8px 12px 0 #ff6b9d,
+                12px 12px 0 #ff6b9d,
+                16px 12px 0 #ff4569,
+                
+                8px 16px 0 #ff4569,
+                12px 16px 0 #ff4569,
+                
+                10px 18px 0 #ff1744;
+        }
+
+        @keyframes fallRose {
+            0% {
+                top: -10%;
+                opacity: 1;
+                transform: translateX(0) rotate(0deg);
+            }
+            100% {
+                top: 110%;
+                opacity: 0.5;
+                transform: translateX(100px) rotate(360deg);
+            }
+        }
+
+        @keyframes fallHeart {
+            0% {
+                top: -10%;
+                opacity: 1;
+                transform: translateX(0) rotate(0deg) scale(1);
+            }
+            50% {
+                transform: translateX(-50px) rotate(180deg) scale(1.2);
+            }
+            100% {
+                top: 110%;
+                opacity: 0.6;
+                transform: translateX(80px) rotate(360deg) scale(0.8);
+            }
+        }
+
+        /* MEDIA QUERIES PARA MÓVILES */
+        
+        /* Tablets y móviles grandes (menor a 768px) */
+        @media (max-width: 768px) {
+            .pixel-text {
+                font-size: 24px;
+                letter-spacing: 1.5px;
+                text-shadow: 
+                    2px 2px 0px #ff1744,
+                    4px 4px 0px rgba(0,0,0,0.3);
+            }
+            
+            .hearts-container {
+                gap: 10px;
+                margin: 12px 0;
+            }
+            
+            .pixel-heart,
+            .pixel-rose {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .pixel-heart::before,
+            .pixel-heart::after {
+                width: 12px;
+                height: 12px;
+                box-shadow: 
+                    12px 0 0 #ff1744,
+                    24px 0 0 #ff1744,
+                    36px 0 0 #ff1744,
+                    48px 0 0 #ff1744,
+                    72px 0 0 #ff1744,
+                    84px 0 0 #ff1744,
+                    96px 0 0 #ff1744,
+                    108px 0 0 #ff1744,
+                    
+                    0 12px 0 #ff1744,
+                    12px 12px 0 #ff4569,
+                    24px 12px 0 #ff4569,
+                    36px 12px 0 #ff4569,
+                    48px 12px 0 #ff4569,
+                    60px 12px 0 #ff1744,
+                    72px 12px 0 #ff4569,
+                    84px 12px 0 #ff4569,
+                    96px 12px 0 #ff4569,
+                    108px 12px 0 #ff1744,
+                    
+                    0 24px 0 #ff4569,
+                    12px 24px 0 #ff6b9d,
+                    24px 24px 0 #ff6b9d,
+                    36px 24px 0 #ff6b9d,
+                    48px 24px 0 #ff6b9d,
+                    60px 24px 0 #ff4569,
+                    72px 24px 0 #ff6b9d,
+                    84px 24px 0 #ff6b9d,
+                    96px 24px 0 #ff6b9d,
+                    108px 24px 0 #ff4569,
+                    
+                    0 36px 0 #ff4569,
+                    12px 36px 0 #ff6b9d,
+                    24px 36px 0 #ffb3c6,
+                    36px 36px 0 #ffb3c6,
+                    48px 36px 0 #ff6b9d,
+                    60px 36px 0 #ff6b9d,
+                    72px 36px 0 #ff6b9d,
+                    84px 36px 0 #ffb3c6,
+                    96px 36px 0 #ff6b9d,
+                    108px 36px 0 #ff4569,
+                    
+                    12px 48px 0 #ff4569,
+                    24px 48px 0 #ff6b9d,
+                    36px 48px 0 #ff6b9d,
+                    48px 48px 0 #ff6b9d,
+                    60px 48px 0 #ff6b9d,
+                    72px 48px 0 #ff6b9d,
+                    84px 48px 0 #ff6b9d,
+                    96px 48px 0 #ff4569,
+                    
+                    24px 60px 0 #ff4569,
+                    36px 60px 0 #ff6b9d,
+                    48px 60px 0 #ff6b9d,
+                    60px 60px 0 #ff6b9d,
+                    72px 60px 0 #ff6b9d,
+                    84px 60px 0 #ff4569,
+                    
+                    36px 72px 0 #ff4569,
+                    48px 72px 0 #ff4569,
+                    60px 72px 0 #ff4569,
+                    72px 72px 0 #ff4569,
+                    
+                    48px 84px 0 #ff1744,
+                    60px 84px 0 #ff1744;
+            }
+            
+            .pixel-rose::before {
+                width: 12px;
+                height: 12px;
+                box-shadow: 
+                    54px 72px 0 #228B22,
+                    54px 84px 0 #2E8B57,
+                    54px 96px 0 #228B22,
+                    54px 108px 0 #2E8B57,
+                    
+                    42px 84px 0 #228B22,
+                    30px 84px 0 #2E8B57,
+                    66px 96px 0 #228B22,
+                    78px 96px 0 #2E8B57,
+                    
+                    48px 36px 0 #C41E3A,
+                    60px 36px 0 #C41E3A,
+                    48px 48px 0 #8B0000,
+                    60px 48px 0 #8B0000,
+                    
+                    36px 36px 0 #DC143C,
+                    72px 36px 0 #DC143C,
+                    36px 48px 0 #DC143C,
+                    72px 48px 0 #DC143C,
+                    
+                    24px 24px 0 #FF1744,
+                    36px 24px 0 #FF1744,
+                    48px 24px 0 #FF4569,
+                    60px 24px 0 #FF4569,
+                    72px 24px 0 #FF1744,
+                    84px 24px 0 #FF1744,
+                    
+                    24px 36px 0 #FF4569,
+                    84px 36px 0 #FF4569,
+                    
+                    24px 48px 0 #FF1744,
+                    84px 48px 0 #FF1744,
+                    
+                    24px 12px 0 #FF6B9D,
+                    36px 12px 0 #FF6B9D,
+                    48px 12px 0 #FFB3C6,
+                    60px 12px 0 #FFB3C6,
+                    72px 12px 0 #FF6B9D,
+                    84px 12px 0 #FF6B9D,
+                    
+                    12px 24px 0 #FF6B9D,
+                    12px 36px 0 #FFB3C6,
+                    12px 48px 0 #FF6B9D,
+                    
+                    96px 24px 0 #FF6B9D,
+                    96px 36px 0 #FFB3C6,
+                    96px 48px 0 #FF6B9D,
+                    
+                    24px 60px 0 #FF6B9D,
+                    36px 60px 0 #FFB3C6,
+                    48px 60px 0 #FF6B9D,
+                    60px 60px 0 #FF6B9D,
+                    72px 60px 0 #FFB3C6,
+                    84px 60px 0 #FF6B9D;
+            }
+            
+            .buttons {
+                margin-top: 25px;
+                gap: 12px;
+            }
+            
+            .pixel-button {
+                padding: 15px 28px;
+                font-size: 16px;
+                border: 3px solid #000;
+            }
+            
+            .mensaje {
+                font-size: 18px;
+                margin-top: 20px;
+            }
+        }
+
+        /* Móviles pequeños (menor a 480px) */
+        @media (max-width: 480px) {
+            body {
+                padding: 5px;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .pixel-text {
+                font-size: 18px;
+                letter-spacing: 1px;
+                margin-bottom: 6px;
+                text-shadow: 
+                    2px 2px 0px #ff1744,
+                    3px 3px 0px rgba(0,0,0,0.3);
+            }
+            
+            .hearts-container {
+                gap: 5px;
+                margin: 10px 0;
+            }
+            
+            .pixel-heart,
+            .pixel-rose {
+                width: 90px;
+                height: 90px;
+            }
+            
+            .pixel-heart::before,
+            .pixel-heart::after {
+                width: 9px;
+                height: 9px;
+                box-shadow: 
+                    9px 0 0 #ff1744,
+                    18px 0 0 #ff1744,
+                    27px 0 0 #ff1744,
+                    36px 0 0 #ff1744,
+                    54px 0 0 #ff1744,
+                    63px 0 0 #ff1744,
+                    72px 0 0 #ff1744,
+                    81px 0 0 #ff1744,
+                    
+                    0 9px 0 #ff1744,
+                    9px 9px 0 #ff4569,
+                    18px 9px 0 #ff4569,
+                    27px 9px 0 #ff4569,
+                    36px 9px 0 #ff4569,
+                    45px 9px 0 #ff1744,
+                    54px 9px 0 #ff4569,
+                    63px 9px 0 #ff4569,
+                    72px 9px 0 #ff4569,
+                    81px 9px 0 #ff1744,
+                    
+                    0 18px 0 #ff4569,
+                    9px 18px 0 #ff6b9d,
+                    18px 18px 0 #ff6b9d,
+                    27px 18px 0 #ff6b9d,
+                    36px 18px 0 #ff6b9d,
+                    45px 18px 0 #ff4569,
+                    54px 18px 0 #ff6b9d,
+                    63px 18px 0 #ff6b9d,
+                    72px 18px 0 #ff6b9d,
+                    81px 18px 0 #ff4569,
+                    
+                    0 27px 0 #ff4569,
+                    9px 27px 0 #ff6b9d,
+                    18px 27px 0 #ffb3c6,
+                    27px 27px 0 #ffb3c6,
+                    36px 27px 0 #ff6b9d,
+                    45px 27px 0 #ff6b9d,
+                    54px 27px 0 #ff6b9d,
+                    63px 27px 0 #ffb3c6,
+                    72px 27px 0 #ff6b9d,
+                    81px 27px 0 #ff4569,
+                    
+                    9px 36px 0 #ff4569,
+                    18px 36px 0 #ff6b9d,
+                    27px 36px 0 #ff6b9d,
+                    36px 36px 0 #ff6b9d,
+                    45px 36px 0 #ff6b9d,
+                    54px 36px 0 #ff6b9d,
+                    63px 36px 0 #ff6b9d,
+                    72px 36px 0 #ff4569,
+                    
+                    18px 45px 0 #ff4569,
+                    27px 45px 0 #ff6b9d,
+                    36px 45px 0 #ff6b9d,
+                    45px 45px 0 #ff6b9d,
+                    54px 45px 0 #ff6b9d,
+                    63px 45px 0 #ff4569,
+                    
+                    27px 54px 0 #ff4569,
+                    36px 54px 0 #ff4569,
+                    45px 54px 0 #ff4569,
+                    54px 54px 0 #ff4569,
+                    
+                    36px 63px 0 #ff1744,
+                    45px 63px 0 #ff1744;
+            }
+            
+            .pixel-rose::before {
+                width: 9px;
+                height: 9px;
+                box-shadow: 
+                    40.5px 54px 0 #228B22,
+                    40.5px 63px 0 #2E8B57,
+                    40.5px 72px 0 #228B22,
+                    40.5px 81px 0 #2E8B57,
+                    
+                    31.5px 63px 0 #228B22,
+                    22.5px 63px 0 #2E8B57,
+                    49.5px 72px 0 #228B22,
+                    58.5px 72px 0 #2E8B57,
+                    
+                    36px 27px 0 #C41E3A,
+                    45px 27px 0 #C41E3A,
+                    36px 36px 0 #8B0000,
+                    45px 36px 0 #8B0000,
+                    
+                    27px 27px 0 #DC143C,
+                    54px 27px 0 #DC143C,
+                    27px 36px 0 #DC143C,
+                    54px 36px 0 #DC143C,
+                    
+                    18px 18px 0 #FF1744,
+                    27px 18px 0 #FF1744,
+                    36px 18px 0 #FF4569,
+                    45px 18px 0 #FF4569,
+                    54px 18px 0 #FF1744,
+                    63px 18px 0 #FF1744,
+                    
+                    18px 27px 0 #FF4569,
+                    63px 27px 0 #FF4569,
+                    
+                    18px 36px 0 #FF1744,
+                    63px 36px 0 #FF1744,
+                    
+                    18px 9px 0 #FF6B9D,
+                    27px 9px 0 #FF6B9D,
+                    36px 9px 0 #FFB3C6,
+                    45px 9px 0 #FFB3C6,
+                    54px 9px 0 #FF6B9D,
+                    63px 9px 0 #FF6B9D,
+                    
+                    9px 18px 0 #FF6B9D,
+                    9px 27px 0 #FFB3C6,
+                    9px 36px 0 #FF6B9D,
+                    
+                    72px 18px 0 #FF6B9D,
+                    72px 27px 0 #FFB3C6,
+                    72px 36px 0 #FF6B9D,
+                    
+                    18px 45px 0 #FF6B9D,
+                    27px 45px 0 #FFB3C6,
+                    36px 45px 0 #FF6B9D,
+                    45px 45px 0 #FF6B9D,
+                    54px 45px 0 #FFB3C6,
+                    63px 45px 0 #FF6B9D;
+            }
+            
+            .buttons {
+                margin-top: 20px;
+                gap: 10px;
+            }
+            
+            .pixel-button {
+                padding: 12px 22px;
+                font-size: 14px;
+                border: 3px solid #000;
+                box-shadow: 
+                    3px 3px 0 #000,
+                    5px 5px 0 rgba(0,0,0,0.3);
+            }
+            
+            .mensaje {
+                font-size: 14px;
+                margin-top: 15px;
+                line-height: 1.7;
+            }
+            
+            .falling-rose {
+                font-size: 20px;
+            }
+            
+            .falling-heart {
+                width: 20px;
+                height: 20px;
+            }
+            
+            .falling-heart::before {
+                width: 3px;
+                height: 3px;
+            }
+        }
+
+        /* Móviles muy pequeños (menor a 360px) */
+        @media (max-width: 360px) {
+            .pixel-text {
+                font-size: 16px;
+                letter-spacing: 0.5px;
+            }
+            
+            .pixel-heart,
+            .pixel-rose {
+                width: 75px;
+                height: 75px;
+            }
+            
+            .pixel-button {
+                padding: 10px 18px;
+                font-size: 12px;
+            }
+            
+            .mensaje {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="pixels" id="pixels"></div>
+    
+    <div class="container">
+        <div class="text-container">
+            <div class="pixel-text">¿QUIERES SER MI</div>
+            <div class="pixel-text">SAN VALENTÍN?</div>
+        </div>
+        
+        <div class="hearts-container">
+            <div class="pixel-rose"></div>
+            <div class="pixel-heart"></div>
+            <div class="pixel-rose"></div>
+        </div>
+        
+        <div class="buttons">
+            <button class="pixel-button btn-yes" onclick="respuestaSi()">YES!</button>
+            <button class="pixel-button btn-no" onclick="respuestaNo()" id="btnNo">NO</button>
+        </div>
+        
+        <div class="mensaje" id="mensaje"></div>
+    </div>
+
+    <script>
+        // Crear rosas cayendo
+        function crearRosaCayendo() {
+            const rose = document.createElement('div');
+            rose.className = 'falling-rose';
+            rose.innerHTML = '🌹';
+            rose.style.left = Math.random() * 100 + '%';
+            rose.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            rose.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(rose);
+            
+            setTimeout(() => rose.remove(), 10000);
+        }
+
+        // Crear corazones cayendo
+        function crearCorazonCayendo() {
+            const heart = document.createElement('div');
+            heart.className = 'falling-heart';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 9000);
+        }
+
+        // Crear rosas y corazones continuamente
+        setInterval(crearRosaCayendo, 400);
+        setInterval(crearCorazonCayendo, 500);
+        
+        // Crear elementos iniciales
+        for (let i = 0; i < 10; i++) {
+            setTimeout(crearRosaCayendo, i * 200);
+            setTimeout(crearCorazonCayendo, i * 250);
+        }
+
+        // Crear pixels flotantes
+        const pixelsContainer = document.getElementById('pixels');
+        for (let i = 0; i < 30; i++) {
+            const pixel = document.createElement('div');
+            pixel.className = 'pixel';
+            pixel.style.left = Math.random() * 100 + '%';
+            pixel.style.animationDelay = Math.random() * 10 + 's';
+            pixel.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            pixelsContainer.appendChild(pixel);
+        }
+
+        const btnNo = document.getElementById('btnNo');
+
+        function respuestaSi() {
+            const mensaje = document.getElementById('mensaje');
+            mensaje.innerHTML = '<span class="emoji">💖</span> I LOVE YOU ESMERALDA <span class="emoji">💖</span><br>Eres el mejor regalo que la vida me podía dar';
+            mensaje.style.display = 'block';
+            mensaje.style.color = '#ffffff';
+            mensaje.style.fontWeight = 'bold';
+            
+            // Ocultar el botón NO
+            btnNo.style.display = 'none';
+            
+            // Crear más corazones
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = '-50px';
+                    heart.style.fontSize = '40px';
+                    heart.style.zIndex = '1000';
+                    heart.style.animation = 'float 3s ease-in';
+                    heart.style.fontFamily = "'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 100);
+            }
+        }
+
+        function respuestaNo() {
+            // El botón NO no hace nada
+        }
+    </script>
+</body>
+</html>
